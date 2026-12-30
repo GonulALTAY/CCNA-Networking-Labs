@@ -1,0 +1,26 @@
+hostname R1
+interface gigabitEthernet0/0
+ no shutdown
+interface gigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.20.0.1 255.255.255.192
+interface gigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.20.0.65 255.255.255.224
+ ip access-group OPS-IN in
+interface gigabitEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 10.20.0.97 255.255.255.240
+interface gigabitEthernet0/1
+ ip address 10.20.0.113 255.255.255.252
+ no shutdown
+ip access-list extended OPS-IN
+ permit tcp 10.20.0.64 0.0.0.31 host 10.20.0.10 eq 443
+ deny ip 10.20.0.64 0.0.0.31 10.20.0.0 0.0.0.63
+ deny ip 10.20.0.64 0.0.0.31 10.20.0.96 0.0.0.15
+ permit ip 10.20.0.64 0.0.0.31 any
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface default
+ no passive-interface gigabitEthernet0/1
+ network 10.20.0.0 0.0.0.127 area 0

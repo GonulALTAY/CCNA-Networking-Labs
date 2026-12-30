@@ -1,0 +1,23 @@
+! Optional IOS-style additions to R1 for the isolated campus topology.
+! Do not use on production devices. Check feature support first.
+! Only the engineering LAN is served by this example; its test server stays static.
+ip dhcp excluded-address 10.20.0.1 10.20.0.10
+ip dhcp pool ENGINEERING
+ network 10.20.0.0 255.255.255.192
+ default-router 10.20.0.1
+! Verify with: show ip dhcp binding; show ip dhcp pool
+! Assign a separate Engineering client DHCP mode and check address/prefix/gateway.
+! No DNS option is provided: add only a lab DNS service that actually exists.
+!
+! Optional management restriction for SSH on devices supporting these commands.
+! Configure SSH host keys, domain name, AAA/local lab-only identity separately
+! using the device's supported procedure; never commit secrets.
+ip access-list standard MGMT-VTY
+ permit 10.20.0.96 0.0.0.15
+ deny any
+line vty 0 4
+ access-class MGMT-VTY in
+ transport input ssh
+! Apply only after authentication is configured and local recovery is available.
+! Verify permitted access from management, denied access from Operations.
+! DHCP and SSH examples not executed against IOS.

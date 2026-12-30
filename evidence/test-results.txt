@@ -1,0 +1,17 @@
+test_acl_cases (test_network_lab.NetworkTests.test_acl_cases) ... ok
+test_acl_order (test_network_lab.NetworkTests.test_acl_order) ... ok
+test_implicit_deny (test_network_lab.NetworkTests.test_implicit_deny) ... ok
+test_invalid_cost (test_network_lab.NetworkTests.test_invalid_cost) ... ok
+test_ipv6 (test_network_lab.NetworkTests.test_ipv6) ... ok
+test_ipv6_routes (test_network_lab.NetworkTests.test_ipv6_routes) ... ok
+test_no_route (test_network_lab.NetworkTests.test_no_route) ... ok
+test_paths (test_network_lab.NetworkTests.test_paths) ... ok
+test_point_to_point (test_network_lab.NetworkTests.test_point_to_point) ... ok
+test_routes (test_network_lab.NetworkTests.test_routes) ... ok
+test_subnet (test_network_lab.NetworkTests.test_subnet) ... ok
+test_vlan (test_network_lab.NetworkTests.test_vlan) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

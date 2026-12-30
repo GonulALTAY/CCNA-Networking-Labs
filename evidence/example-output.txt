@@ -1,0 +1,9 @@
+Subnet: {'network': '10.20.0.64/27', 'address_count': 32, 'host_count': 30, 'last_address': '10.20.0.95'}
+Longest-prefix: local
+VLAN normal / pruned: True False
+ACL 10.20.0.10 tcp 443 ('permit', 1)
+ACL 10.20.0.10 tcp 22 ('deny', 2)
+ACL 10.20.0.11 udp 53 ('deny', 2)
+ACL 10.20.0.97 tcp 22 ('deny', 3)
+Path: (20, ('R1', 'R2', 'R3'))
+After failure: (50, ('R1', 'R3'))

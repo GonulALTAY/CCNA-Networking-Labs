@@ -1,0 +1,13 @@
+hostname R2
+interface gigabitEthernet0/0
+ ip address 10.20.0.114 255.255.255.252
+ no shutdown
+interface gigabitEthernet0/1
+ ip address 10.30.0.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 2.2.2.2
+ passive-interface default
+ no passive-interface gigabitEthernet0/0
+ network 10.20.0.112 0.0.0.3 area 0
+ network 10.30.0.0 0.0.0.255 area 0
